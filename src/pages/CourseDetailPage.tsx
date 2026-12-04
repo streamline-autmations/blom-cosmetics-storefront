@@ -351,7 +351,7 @@ export const CourseDetailPage: React.FC = () => {
             '1–3 March 2027',
             '7–9 June 2027',
             '27–29 September 2027',
-            '29 November–1 December 2027'
+            '16–18 November 2027'
           ],
           trainingSchedule: [
             {
@@ -484,7 +484,7 @@ export const CourseDetailPage: React.FC = () => {
         '1–3 March 2027',
         '7–9 June 2027',
         '27–29 September 2027',
-        '29 November–1 December 2027'
+        '16–18 November 2027'
       ],
       thingsToBring: [
         'Your own refreshments and lunch (Coffee & tea provided daily)',
