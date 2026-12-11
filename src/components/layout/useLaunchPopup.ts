@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { supabase, supabaseConfigured } from '../../lib/supabase';
 import { isProductInStock } from '../../lib/stockAvailability';
 
-// Shared behaviour for the product launch popups (Grinch Christmas Collection,
+// Shared behaviour for the product launch popups (Blommekind, Grinch Christmas Collection,
 // Liefdesbriefie). Each popup has its own storage keys, so each runs its own cadence:
 // first visit, then every 3-5 visits. Only one popup may open per visit
-// (window.__blomSignup.hasShown), and whichever is mounted first in Header wins, so the
-// Grinch popup takes visit 1 and Liefdesbriefie takes visit 2.
+// (window.__blomSignup.hasShown), and whichever is mounted first in Header wins: Blommekind,
+// then Grinch, then Liefdesbriefie.
 
 const SHOW_DELAY_MS = 2500;
 
