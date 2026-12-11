@@ -7,6 +7,7 @@ import { CartButton } from '../cart/CartButton';
 import { WishlistButton } from '../wishlist/WishlistButton';
 import { AnnouncementSignup } from './AnnouncementSignup';
 import { AnnouncementBar } from './AnnouncementBar';
+import { BlommekindPopup } from './BlommekindPopup';
 import { GrinchChristmasPopup } from './GrinchChristmasPopup';
 import { LiefdesbriefiePopup } from './LiefdesbriefiePopup';
 import { LuckyPetalHost } from '../luckyPetal/LuckyPetalModal';
@@ -114,6 +115,7 @@ export const Header: React.FC<HeaderProps> = ({ showMobileMenu = false }) => {
       {/* Black Friday Lucky Petal wheel. While its campaign runs, the promo popups below stand down. */}
       <LuckyPetalHost />
       {/* Launch popups: one per visit, first mounted wins. Grinch takes visit 1, Liefdesbriefie visit 2. */}
+      <BlommekindPopup />
       <GrinchChristmasPopup />
       <LiefdesbriefiePopup />
 
