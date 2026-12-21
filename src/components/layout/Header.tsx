@@ -7,9 +7,9 @@ import { CartButton } from '../cart/CartButton';
 import { WishlistButton } from '../wishlist/WishlistButton';
 import { AnnouncementSignup } from './AnnouncementSignup';
 import { AnnouncementBar } from './AnnouncementBar';
-import { BlommekindPopup } from './BlommekindPopup';
-import { GrinchChristmasPopup } from './GrinchChristmasPopup';
-import { LiefdesbriefiePopup } from './LiefdesbriefiePopup';
+import { FestiveClosingBanner, FestiveClosingPopup } from './FestiveClosingPopup';
+import { SnowfallChristmasPopup } from './SnowfallChristmasPopup';
+import { closingPhase } from '../../lib/festiveClosing';
 import { LuckyPetalHost } from '../luckyPetal/LuckyPetalModal';
 
 interface HeaderProps {
@@ -110,14 +110,14 @@ export const Header: React.FC<HeaderProps> = ({ showMobileMenu = false }) => {
 
   return (
     <>
-      <AnnouncementBar />
+      {/* Until the shop re-opens on 29 Dec the closing banner takes the free-shipping bar's place. */}
+      {closingPhase() ? <FestiveClosingBanner /> : <AnnouncementBar />}
       <AnnouncementSignup />
       {/* Black Friday Lucky Petal wheel. While its campaign runs, the promo popups below stand down. */}
       <LuckyPetalHost />
-      {/* Launch popups: one per visit, first mounted wins. Grinch takes visit 1, Liefdesbriefie visit 2. */}
-      <BlommekindPopup />
-      <GrinchChristmasPopup />
-      <LiefdesbriefiePopup />
+      {/* Popups: one per visit, first mounted wins. Snowfall takes visit 1, the closing notice visit 2. */}
+      <SnowfallChristmasPopup />
+      <FestiveClosingPopup />
 
       {/* Main Header */}
       <header className="sticky top-0 z-50 border-b border-gray-200/70 bg-white/90 backdrop-blur-xl">

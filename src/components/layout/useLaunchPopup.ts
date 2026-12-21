@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { supabase, supabaseConfigured } from '../../lib/supabase';
 import { isProductInStock } from '../../lib/stockAvailability';
 
-// Shared behaviour for the product launch popups (Blommekind, Grinch Christmas Collection,
+// Shared behaviour for the launch popups (Snowfall, festive closing notice, Blommekind, Grinch,
 // Liefdesbriefie). Each popup has its own storage keys, so each runs its own cadence:
 // first visit, then every 3-5 visits. Only one popup may open per visit
-// (window.__blomSignup.hasShown), and whichever is mounted first in Header wins: Blommekind,
-// then Grinch, then Liefdesbriefie.
+// (window.__blomSignup.hasShown), and whichever is mounted first in Header wins.
 
 const SHOW_DELAY_MS = 2500;
 
@@ -29,6 +28,34 @@ const luckyPetalHoldsTheStage = (): boolean => {
   } catch {
     return false;
   }
+};
+
+/** While a dialog is open: lock page scroll, close on Escape, focus its close button. */
+export const useModalLock = (
+  isOpen: boolean,
+  onClose: () => void,
+  closeButtonRef: MutableRefObject<HTMLButtonElement | null>,
+) => {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const html = document.documentElement;
+    html.classList.add('no-scroll');
+    document.body.classList.add('no-scroll');
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onCloseRef.current();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      html.classList.remove('no-scroll');
+      document.body.classList.remove('no-scroll');
+    };
+  }, [isOpen, closeButtonRef]);
 };
 
 const nextInterval = (): number => 3 + Math.floor(Math.random() * 3);
@@ -96,23 +123,7 @@ export const useLaunchPopup = (storagePrefix: string, available: boolean | null)
     };
   }, [storagePrefix]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const html = document.documentElement;
-    html.classList.add('no-scroll');
-    document.body.classList.add('no-scroll');
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      html.classList.remove('no-scroll');
-      document.body.classList.remove('no-scroll');
-    };
-  }, [isOpen]);
+  useModalLock(isOpen, () => setIsOpen(false), closeButtonRef);
 
   return { isOpen, dismiss: () => setIsOpen(false), closeButtonRef };
 };
